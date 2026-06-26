@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  padding: 30px;
+  color: #333;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+select,
+button,
+input[type="file"] {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+
+button {
+  background: #08c098;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+#paletteContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.color-card {
+  height: 180px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+.color-card span {
+  font-size: 14px;
+  font-weight: bold;
+  background: rgba(255,255,255,0.7);
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+/* Selección */
+.color-card.selected {
+  outline: 4px solid black;
+  transform: scale(1.05);
+}
+
+/* Botón Lock */
+.lock-btn {
+  align-self: flex-end;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+#savedPalettes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.saved-palette {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  animation: fadeIn 0.4s ease;
+}
+
+.saved-color {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+}
+
+.delete-btn {
+  margin-left: auto;
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: darkred;
+}
+
+
+.toast-message {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgb(16, 91, 204);
+  color: rgb(8, 197, 33);
+  padding: 12px 20px;
+  border-radius: 10px;
+  opacity: 0.95;
+  animation: fadeToast 2s ease forwards;
+  z-index: 1000;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeToast {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 15px;
+  }
+
+  .color-card {
+    height: 140px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+}

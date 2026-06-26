@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generador de Paletas</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>🎨 Generador de Paletas</h1>
+
+</header>
+
+<main>
+
+<section class="controls">
+
+    <label for="paletteSize">
+        Cantidad de colores
+    </label>
+
+    <select id="paletteSize">
+
+        <option value="6">6 colores</option>
+
+        <option value="8">8 colores</option>
+
+        <option value="9">9 colores</option>
+
+    </select>
+
+    <label for="colorFormat">
+        Formato
+    </label>
+
+    <select id="colorFormat">
+
+        <option value="hex">HEX</option>
+
+        <option value="hsl">HSL</option>
+
+        <option value="rgba">RGBA</option>
+
+    </select>
+
+    <input
+        type="file"
+        id="imageUpload"
+        accept="image/*">
+
+    <button id="generateBtn">
+
+        Generar Paleta
+
+    </button>
+
+    <button id="saveBtn">
+
+        Guardar
+
+    </button>
+
+</section>
+
+<section>
+
+    <h2>Paleta</h2>
+
+    <div id="paletteContainer">
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Paletas Guardadas</h2>
+
+    <div id="savedPalettes">
+
+    </div>
+
+</section>
+
+<canvas
+    id="imageCanvas"
+    style="display:none;">
+</canvas>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
